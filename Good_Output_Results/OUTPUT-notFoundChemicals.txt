@@ -1,0 +1,80 @@
+false|(Â±)-AMT hydrochloride
+false|(Â±)-CPP
+false|(Â±)-Baclofen
+false|MHPG piperazine
+false|OBAA
+false|trans-(Â±)-ACPD
+false|(Â±)-2-Amino-5-phosphonopentanoic acid
+false|(Â±)-8-Hydroxy-DPAT hydrobromide
+false|-GNFÂ 5
+false|Brequinar sodium salt hydrateÂ 
+false|(Â±)-Chlorpheniramine maleate
+false|(Â±)-Bay K 8644
+false|(Â±)-Butaclamol hydrochloride
+false|Lumefantrine Â 
+false|(Â±)-AMPA hydrobromide
+false|Ro 11-1464
+false|Indinavir sulfate salt hydrate
+false|(Â±)-SKF-38393 hydrochloride
+false|(Â±)-Nipecotic acid
+false|(Â±)-Atenolol
+false|(Â±)-p-Aminoglutethimide
+false|(Â±)-Brompheniramine maleate
+false|PF-431396 hydrate
+false|(Â±)-p-Chlorophenylalanine
+false|(Â±)-Epinephrine hydrochloride
+false|(Â±)-Vanillylmandelic acid
+false|(Â±)-Norepinephrine (+)bitartrate
+false|(Â±)-HA-966
+false|3-Aminopropionitrile fumarate
+false|(Â±)-CGP-12177A hydrochloride
+false|(Â±)-7-Hydroxy-DPAT hydrobromide
+false|(Â±)-2-Amino-4-phosphonobutyric acid
+false|(Â±)-2-Amino-3-phosphonopropionic acid
+false|Bendamustine hydrochloride Â 
+false|(Â±)-Chloro-APB hydrobromide
+false|(Â±) trans-U-50488 methanesulfonate
+false|(Â±)-2,3-Dichloro-alpha-methylbenzylamine hydrochloride
+false|(Â±)-Metoprolol (+)-tartrate
+false|MDLÂ 28170.00
+false|(Â±)-cis-Piperidine-2,3-dicarboxylic acid
+false|IRAK-1/4 Inhibitor I
+false|(Â±)-Sulpiride
+false|(Â±)-Octoclothepin maleate
+false|CID 11210285 hydrochloride
+false|(Â±)-alpha-Lipoic Acid
+false|(Â±)-Sotalol hydrochloride
+false|(+)-CP-99994 dihydrochloride
+false|Sivelestat sodium salt hydrate Â 
+false|(Â±)-Propranolol hydrochloride
+false|(Â±)-alpha-Methyl-4-carboxyphenylglycine
+false|(Â±)-SKF 38393, N-allyl-, hydrobromide
+false|(Â±)-Thalidomide
+false|KB-R7493
+false|(Â±)-Vesamicol hydrochloride
+false|cis(+/-)-8-OH-PBZI hydrobromide
+false|Ruthenium red
+false|X80
+false|Cisplatin
+false|SR-95531
+false|(Â±)-Verapamil hydrochloride
+false|(Â±)-3-(3,4-dihydroxyphenyl)-2-methyl-DL-alanine
+false|(Â±)-Synephrine
+false|(Â±)-PPHT hydrochloride
+false|(Â±)-6-Chloro-PB hydrobromide
+false|Pseudocantharidin C
+false|Zonisamide sodium
+false|(Â±)-Ibuprofen
+false|(Â±)-Methoxyverapamil hydrochloride
+false|(Â±)-Muscarine chloride
+false|(Â±)-Octopamine hydrochloride
+false|(Â±)-Normetanephrine hydrochloride
+false|cDPCP Â 
+false|Mifamurtide
+false|Rilmenidine hemifumarate
+false|(Â±)-Isoproterenol hydrochloride
+false|Famciclovir Â 
+false|(Â±)-threo-1-Phenyl-2-decanoylamino-3-morpholino-1-propanol hydrochloride
+false|Enalaprilat dihydrate Â 
+false|(Â±)-Taxifolin
+false|(Â±)-gamma-Vinyl GABA

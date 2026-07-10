@@ -1,0 +1,84 @@
+INCORPORATE THE BELOW INTO A FUTURE JAVA PROGRAM FOR PREPARING INPUT INTO DEEPCHEM; IMPLEMENT INTO 'MathTester' class that contains 'main' method:
+
+Create a table to contain 'OUTPUT-forPropsFoundAndNotFound.txt' contents:
+create table forDeepChem(1H VARCHAR(500), 2H VARCHAR(500), 3H VARCHAR(500), 4H VARCHAR(500), 5H VARCHAR(500), 6H VARCHAR(500), 7H VARCHAR(500), 8H VARCHAR(500), 9H VARCHAR(500), 10H VARCHAR(500), 11H VARCHAR(500), 12H VARCHAR(500), 13H VARCHAR(500), 14H VARCHAR(500), 15H VARCHAR(500), 16H VARCHAR(500));
+
+Importing 'OUTPUT-forPropsFoundAndNotFound.txt' file which contains 1199 chemicals:
+load data infile 'folder/to/OUTPUT-forPropsFoundAndNotFound.txt' into table forDeepChem fields terminated by '|' lines terminated by '\\n';
+
+Print out just the SMILES representations:
+select 4H into outfile '/data/data/com.termux/files/home/storage/shared/AppProjects/Automated_NRG_Mapper/MathTester/mavenSetup/mavenBuild/dataForDL/SMILESList.txt' fields terminated by '|' lines terminated by '\n' from forDeepChem;
+
+Calculate averages, stddev and make a column for subsequent stddev status:
+select @average := avg(16H) from forDeepChem;select @stddev := stddev_pop(16H) from forDeepChem;alter table forDeepChem add new_col double(14,11) after 16H;
+
+Conditional labeling of each records' stddev bin to reflect a binary of anything equal to or outside 3 stddev:
+update forDeepChem set new_col = if(16H >= ((3 * @stddev) + @average) or 16H <= (@average - (3 * @stddev)), 1, 0);
+
+Add a column for systematic chemical numerical label (i.e. a SQL primary key organized by 'auto_increment'):
+alter table forDeepChem add chemID int after 1H;alter table forDeepChem modify 1H varchar(500) after chemID;alter table forDeepChem change chemID chemID int auto_increment primary key;
+
+Print select columns/fields to a file:
+select chemID, 5H, 6H, 7H, 9H, 10H, 11H, 12H, 13H, 14H, 15H, 16H, new_col into outfile '/data/data/com.termux/files/home/storage/shared/AppProjects/Automated_NRG_Mapper/MathTester/mavenSetup/mavenBuild/dataForDL/sd3AndUp.txt' fields terminated by '|' lines terminated by '\n' from forDeepChem;
+
+
+
+BELOW SQL CODE SHOULD NOT BE IMPLEMENTED IN FINAL PRODUCT BUT IS USEFUL FOR LEARNING SQL COMMANDS:
+------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------------------------
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+NO LONGER RELEVANT:
+Copy the 'forDeepChem' table to make a table whose columns you can drop to make the SMILES list:
+create table smilesForDeepChem as select * from forDeepChem;
+
+Producing a list of only SMILES for DeepChem:
+alter table smilesForDeepChem drop column 1H, drop column 2H, drop column 3H, drop column 5H, DROP COLUMN 6H, DROP COLUMN 7H, DROP COLUMN 8H, DROP COLUMN 9H, DROP COLUMN 10H, DROP COLUMN 11H, DROP COLUMN 12H, DROP COLUMN 13H, DROP COLUMN 15H, DROP COLUMN 16H, drop column 14H;
+
+Write smilesDeepChem table to master SMILES text file:
+select * from smilesDeepChem into outfile 'folder/to/forDeepChem-SMILES.txt' fields terminated by '|' lines terminated by '\n';
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+******************************************************************************************************************************
+THIS ARE OLD COMMANDS BEFORE REALIZING HOW DATA MUST BE LABELED
+Conditional labeling of each records' POSITIVE stddev position:
+update forDeepChem set new_col = if(16H >= (@stddev + @average) and 16H < ((2 * @stddev) + @average), 1, if(16H >= ((2
+ * @stddev) + @average) and 16H < ((3 * @stddev) + @average), 2, if(16H >= ((3 * @stddev) + @average) and 16H < ((4 * @stddev) + @average), 3, if(16H >= ((4 * @stddev) + @average) and 16H < ((5 * @stddev) + @average), 4, if(16H >= ((5 * @stddev) + @average), 5, 0)))));
+
+Copy the 'forDeepChem' table to make a table whose columns you can drop to make the curated properties list:
+create table propsDeepChemPOSITIVE as select * from forDeepChem;
+
+Producing a list of only properties for DeepChem:
+alter table propsDeepChemPOSITIVE drop column 1H, drop column 2H, drop column 3H, drop column 4H, drop column 8H;
+
+Write propsDeepChemPOSITIVE table to master properties file:
+select * from propsDeepChemPOSITIVE into outfile 'folder/to/forDeepChem-PROPS_POSITIVE.txt' fields terminated by '|' lines terminated by '\n';
+
+Clear new_col 's POSITIVE stddev bracket values from forDeepChem:
+update forDeepChem set new_col = NULL where new_col is not null;
+
+Conditional labeling of each records' NEGATIVE stddev position:
+update forDeepChem set new_col = if(16H <= (@average - @stddev) and 16H > (@average - (2 * @stddev)), 1, if(16H <= (@average - (2 * @stddev)) and 16H > (@average - (3 * @stddev)), 2, if(16H <= (@average - (3 * @stddev)) and 16H > (@average - (4 * @stddev)), 3, if(16H <= (@average - (4 * @stddev)) and 16H > (@average - (5 * @stddev)), 4, if(16H <= (@average - (5 * @stddev)), 5, 0)))));
+
+Copy the 'forDeepChem' table to make a table whose columns you can drop to make the curated properties list:                   create table propsDeepChemNEGATIVE as select * from forDeepChem;                                                                                                                                                                                              Producing a list of only properties for DeepChem:                                                                              alter table propsDeepChemNEGATIVE drop column 1H, drop column 2H, drop column 3H, drop column 4H, drop column 8H;                                                                                                                                             Write propsDeepChemPOSITIVE table to master properties file:                                                                   select * from propsDeepChemNEGATIVE into outfile 'folder/to/forDeepChem-PROPS_NEGATIVE.txt' fields terminated by '|' lines terminated by '\n';
+
+Drop 'propsDeepChemPOSITIVE' and ' propsDeepChemNEGATIVE' which have served as temporary tables:
+drop table propsDeepChemPOSITIVE; drop table propsDeepChemNEGATIVE;
+******************************************************************************************************************************
+
+//****************************************************************************************************************************
+BELOW EXERCISES SQL CONCEPTS BUT NONE OF WHAT'S BELOW SHOULD BE IMPLEMENTED IN FINAL PRODUCT
+SQL code to identify FRET values that lie within/above a certain quantity of standard deviations:
+/* WHAT FOLLOWS IS ME TOYING WITH THE CONCEPTS BUT NOT THE ACTUAL CODE TO IMPLEMENT
+update forDeepChem set new_col = if(16H >= (@stddev + @average) and 16H < ((5 * @stddev) + @average), 3, if(16H >= ((5 * @stddev) + @average), 7, 0));
+update forDeepChem set new_col = if(16H >= (@stddev + @average) and 16H < ((2 * @stddev) + @average), 1, if(16H >= ((2 * @stddev) + @average) and 16H < ((3 * @stddev) + @average), 2, if(16H >= ((3 * @stddev) + @average) and 16H < ((4 * @stddev) + @average), 3, if(16H >= ((4 * @stddev) + @average) and 16H < ((5 * @stddev) + @average), 4, if(16H >= ((5 * @stddev) + @average), 5, 0)))));      update forDeepChem set new_col = if(16H <= 0 and 16H <= (@average - @stddev) and 16H > (@average - (2 * @stddev)), 1, if(16H <= 0 and 16H <= (@average - (2 * @stddev)) and 16H > (@average - (3 * @stddev)), 2, if(16H <= 0 and 16H <= (@average - (3 * @stddev)) and 16H > (@average - (4 * @stddev)), 3, if(16H <= 0 and 16H <= (@average - (4 * @stddev)) and 16H > (@average - (5 * @stddev)), 4, if(16H <= 0 and 16H <= (@average - (5 * @stddev)), 5, 0)))));
+
+PLAYING AROUND SHOWS THAT THE ABOVE 2 STATEMENTS HAVE TO COMBINED:
+
+// DON'T FORGET TO DEFINE '@average' and '@stddev'!
+update forDeepChem set new_col = if(16H >= (@stddev + @average) and 16H < ((2 * @stddev) + @average), 1, if(16H >= ((2 * @stddev) + @average) and 16H < ((3 * @stddev) + @average), 2, if(16H >= ((3 * @stddev) + @average) and 16H < ((4 * @stddev) + @average), 3, if(16H >= ((4 * @stddev) + @average) and 16H < ((5 * @stddev) + @average), 4, if(16H >= ((5 * @stddev) + @average), 5,          if(16H <= (@average - @stddev) and 16H > (@average - (2 * @stddev)), 1, if(16H <= (@average - (2 * @stddev)) and 16H > (@average - (3 * @stddev)), 2, if(16H <= (@average - (3 * @stddev)) and 16H > (@average - (4 * @stddev)), 3, if(16H <= (@average - (4 * @stddev)) and 16H > (@average - (5 * @stddev)), 4, if(16H <= (@average - (5 * @stddev)), 5, 0)))))                      )))));
+END OF THE PLAYING AROUND SECTION */
+
+update forDeepChemPOSITIVES set new_col = if(16H >= (@stddev + @average) and 16H < ((2 * @stddev) + @average), 1, if(16H >= ((2 * @stddev) + @average) and 16H < ((3 * @stddev) + @average), 2, if(16H >= ((3 * @stddev) + @average) and 16H < ((4 * @stddev) + @average), 3, if(16H >= ((4 * @stddev) + @average) and 16H < ((5 * @stddev) + @average), 4, if(16H >= ((5 * @stddev) + @average), 5, 0)))));
+
+update forDeepChemNEGATIVES set new_col = if(16H <= (@average - @stddev) and 16H > (@average - (2 * @stddev)), 1, if(16H <= (@average - (2 * @stddev)) and 16H > (@average - (3 * @stddev)), 2, if(16H <= (@average - (3 * @stddev)) and 16H > (@average - (4 * @stddev)), 3, if(16H <= (@average - (4 * @stddev)) and 16H > (@average - (5 * @stddev)), 4, if(16H <= (@average - (5 * @stddev)), 5, 0)))));
